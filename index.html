@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AS Stward Morris School | Smart Portal</title>
+    <title>Admin Portal | AS Stward Morris School</title>
     <style>
         :root {
-            --bg-dark: #0b0f19;
+            --bg-dark: #070b14;
             --bg-panel: #111827;
-            --bg-card: #1f2937;
-            --bg-hover: #374151;
+            --bg-card: #1a2234;
+            --bg-hover: #263149;
             --primary: #3b82f6;
-            --primary-glow: rgba(59, 130, 246, 0.35);
+            --primary-glow: rgba(59, 130, 246, 0.38);
             --secondary: #8b5cf6;
             --accent: #06b6d4;
             --success: #10b981;
             --warning: #f59e0b;
             --danger: #ef4444;
-            --text-main: #f9fafb;
-            --text-muted: #9ca3af;
-            --border: #374151;
-            --radius: 12px;
-            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #2a344b;
+            --radius: 14px;
+            --shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.55);
             --transition: all 0.22s ease;
         }
 
@@ -36,7 +36,12 @@
             --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
 
         body {
             background: var(--bg-dark);
@@ -47,16 +52,17 @@
             transition: var(--transition);
         }
 
+        /* Ambient Orbs */
         .bg-orb {
             position: fixed;
             border-radius: 50%;
-            filter: blur(110px);
+            filter: blur(120px);
             z-index: -1;
             opacity: 0.16;
             pointer-events: none;
         }
-        .orb-1 { width: 420px; height: 420px; background: var(--primary); top: -120px; left: -100px; }
-        .orb-2 { width: 460px; height: 460px; background: var(--secondary); bottom: -140px; right: -100px; }
+        .orb-1 { width: 460px; height: 460px; background: var(--primary); top: -120px; left: -100px; }
+        .orb-2 { width: 480px; height: 480px; background: var(--secondary); bottom: -150px; right: -100px; }
 
         /* Sidebar */
         .sidebar {
@@ -77,13 +83,13 @@
             gap: 12px;
             padding-bottom: 18px;
             border-bottom: 1px solid var(--border);
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         .brand-logo {
             width: 44px;
             height: 44px;
-            border-radius: 10px;
+            border-radius: 11px;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             display: flex;
             align-items: center;
@@ -91,47 +97,26 @@
             font-weight: 800;
             font-size: 1rem;
             color: #fff;
-            box-shadow: 0 0 16px var(--primary-glow);
+            box-shadow: 0 0 18px var(--primary-glow);
             flex-shrink: 0;
         }
 
         .brand-text h2 { font-size: 0.96rem; font-weight: 700; line-height: 1.25; }
-        .brand-text span { font-size: 0.7rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; }
-
-        .mode-switch {
-            background: var(--bg-dark);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 4px;
-            display: flex;
-            margin-bottom: 18px;
-        }
-
-        .mode-btn {
-            flex: 1;
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            padding: 8px;
-            border-radius: 7px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .mode-btn.active {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #fff;
+        .brand-text span {
+            font-size: 0.7rem;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
         }
 
         .nav-menu { list-style: none; flex: 1; overflow-y: auto; }
         .nav-label {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
             color: var(--text-muted);
-            padding: 10px 10px 6px;
+            padding: 12px 10px 6px;
             font-weight: 700;
         }
 
@@ -139,12 +124,12 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 11px 14px;
+            padding: 12px 14px;
             border-radius: 10px;
             color: var(--text-muted);
             cursor: pointer;
             font-weight: 500;
-            font-size: 0.9rem;
+            font-size: 0.91rem;
             margin-bottom: 4px;
             transition: var(--transition);
         }
@@ -172,11 +157,11 @@
             padding: 7px 12px;
             border-radius: 8px;
             cursor: pointer;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 600;
         }
 
-        /* Main */
+        /* Main Area */
         .main-content {
             margin-left: 270px;
             flex: 1;
@@ -193,8 +178,8 @@
             gap: 14px;
         }
 
-        .page-title h1 { font-size: 1.65rem; font-weight: 700; }
-        .page-title p { color: var(--text-muted); font-size: 0.9rem; margin-top: 3px; }
+        .page-title h1 { font-size: 1.7rem; font-weight: 700; }
+        .page-title p { color: var(--text-muted); font-size: 0.88rem; margin-top: 3px; }
 
         .status-pill {
             display: flex;
@@ -204,16 +189,25 @@
             border: 1px solid var(--border);
             padding: 8px 14px;
             border-radius: 999px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 600;
         }
-        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px var(--success); }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 8px var(--success);
+        }
 
         .section { display: none; }
         .section.active { display: block; animation: fadeIn 0.25s ease; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-        /* Cards & Stats */
+        /* Stats */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -228,6 +222,7 @@
             padding: 20px;
             position: relative;
             overflow: hidden;
+            box-shadow: var(--shadow);
         }
         .stat-card::before {
             content: '';
@@ -236,10 +231,11 @@
             height: 3px;
             background: linear-gradient(90deg, var(--primary), var(--accent));
         }
-        .stat-label { color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.6px; }
-        .stat-value { font-size: 1.9rem; font-weight: 800; margin: 8px 0 3px; }
-        .stat-sub { font-size: 0.8rem; color: var(--success); font-weight: 500; }
+        .stat-label { color: var(--text-muted); font-size: 0.76rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.7px; }
+        .stat-value { font-size: 2rem; font-weight: 800; margin: 8px 0 3px; }
+        .stat-sub { font-size: 0.78rem; color: var(--success); font-weight: 500; }
 
+        /* Cards */
         .card {
             background: var(--bg-panel);
             border: 1px solid var(--border);
@@ -257,26 +253,29 @@
             flex-wrap: wrap;
             gap: 10px;
         }
+        .card-header h3 { font-size: 1.12rem; font-weight: 600; }
 
-        /* Forms & Buttons */
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+        /* Forms */
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; }
         .form-group { margin-bottom: 14px; }
-        .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+        .form-group label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
         .form-control {
             width: 100%;
             padding: 10px 13px;
             background: var(--bg-dark);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: 9px;
             color: var(--text-main);
             font-size: 0.9rem;
             outline: none;
+            transition: var(--transition);
         }
         .form-control:focus { border-color: var(--primary); }
 
+        /* Buttons */
         .btn {
             padding: 10px 18px;
-            border-radius: 8px;
+            border-radius: 9px;
             border: none;
             font-weight: 600;
             font-size: 0.88rem;
@@ -286,47 +285,40 @@
             gap: 8px;
             transition: var(--transition);
         }
-        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+        .btn-primary:hover { transform: translateY(-1px); }
         .btn-secondary { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-warning { background: var(--warning); color: #111; }
         .btn-danger { background: var(--danger); color: #fff; }
         .btn-sm { padding: 6px 11px; font-size: 0.78rem; }
 
         /* Tables */
         .table-wrapper { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        table { width: 100%; border-collapse: collapse; min-width: 620px; }
         th, td { padding: 13px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
-        th { background: var(--bg-card); color: var(--text-muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.6px; }
+        th { background: var(--bg-card); color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.6px; }
+        tr:hover td { background: rgba(59, 130, 246, 0.05); }
 
-        .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
         .badge-success { background: rgba(16, 185, 129, 0.16); color: var(--success); }
         .badge-primary { background: rgba(59, 130, 246, 0.16); color: var(--primary); }
         .badge-warning { background: rgba(245, 158, 11, 0.16); color: var(--warning); }
 
+        /* Drop Zone */
         .drop-zone {
             border: 2px dashed var(--primary);
             background: rgba(59, 130, 246, 0.05);
             border-radius: var(--radius);
-            padding: 36px 20px;
+            padding: 38px 20px;
             text-align: center;
             cursor: pointer;
             transition: var(--transition);
         }
         .drop-zone:hover, .drop-zone.dragover { background: rgba(59, 130, 246, 0.14); }
-
-        .profile-box {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 14px;
-            margin: 16px 0;
-        }
-        .profile-field {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 12px 14px;
-        }
-        .profile-field span { display: block; font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
-        .profile-field strong { display: block; margin-top: 4px; font-size: 0.96rem; }
 
         @media (max-width: 900px) {
             .sidebar { position: relative; width: 100%; height: auto; }
@@ -345,33 +337,23 @@
             <div class="brand-logo">SM</div>
             <div class="brand-text">
                 <h2>AS Stward Morris</h2>
-                <span>School Portal</span>
+                <span>Admin Control</span>
             </div>
         </div>
 
-        <div class="mode-switch">
-            <button class="mode-btn active" id="btnAdminMode" onclick="setMode('admin')">Admin Mode</button>
-            <button class="mode-btn" id="btnStudentMode" onclick="setMode('student')">Student Mode</button>
-        </div>
-
-        <ul class="nav-menu" id="adminNav">
-            <li class="nav-label">Administration</li>
+        <ul class="nav-menu">
+            <li class="nav-label">Management</li>
             <li class="nav-item active" onclick="showSection('dashboard', this)">Dashboard</li>
             <li class="nav-item" onclick="showSection('students', this)">Student Records</li>
             <li class="nav-item" onclick="showSection('marks', this)">Upload Marks</li>
-            <li class="nav-item" onclick="showSection('teachers', this)">Teacher Directory</li>
-            <li class="nav-item" onclick="showSection('files', this)">Bulk Upload</li>
-        </ul>
-
-        <ul class="nav-menu" id="studentNav" style="display:none;">
-            <li class="nav-label">Student Hub</li>
-            <li class="nav-item active" onclick="showSection('lookup', this)">SR Number Lookup</li>
-            <li class="nav-item" onclick="showSection('directoryPublic', this)">Teachers & Contacts</li>
+            <li class="nav-item" onclick="showSection('teachers', this)">Teachers Directory</li>
+            <li class="nav-label">Data Tools</li>
+            <li class="nav-item" onclick="showSection('backup', this)">Bulk Upload & Backup</li>
         </ul>
 
         <div class="sidebar-footer">
             <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">Light Mode</button>
-            <span style="font-size:0.75rem; color:var(--text-muted);">Bhilwara</span>
+            <span style="font-size:0.75rem; color:var(--text-muted);">Admin v2.0</span>
         </div>
     </aside>
 
@@ -384,39 +366,39 @@
             </div>
             <div class="status-pill">
                 <span class="status-dot"></span>
-                <span>Live Local Sync Active</span>
+                <span>Portal Online • Local Sync</span>
             </div>
         </div>
 
-        <!-- ADMIN: DASHBOARD -->
+        <!-- DASHBOARD -->
         <section id="dashboard" class="section active">
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-label">Total Students</div>
                     <div class="stat-value" id="statStudents">0</div>
-                    <div class="stat-sub">Synced with SR database</div>
+                    <div class="stat-sub">Registered SR Numbers</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">Total Teachers</div>
                     <div class="stat-value" id="statTeachers">0</div>
-                    <div class="stat-sub">Directory active</div>
+                    <div class="stat-sub">Directory Contacts</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">Marks Entries</div>
                     <div class="stat-value" id="statMarks">0</div>
-                    <div class="stat-sub">Fortnight & Exam records</div>
+                    <div class="stat-sub">Published Results</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-label">Portal Status</div>
-                    <div class="stat-value" style="color:var(--success);">Online</div>
-                    <div class="stat-sub">Ready for GitHub Pages</div>
+                    <div class="stat-label">System Status</div>
+                    <div class="stat-value" style="color:var(--success);">Active</div>
+                    <div class="stat-sub">Ready for Cloud Sync</div>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card-header">
-                    <h3>Recent Student Records</h3>
-                    <button class="btn btn-secondary btn-sm" onclick="exportBackup()">Export JSON Backup</button>
+                    <h3>Quick Overview — Students</h3>
+                    <button class="btn btn-secondary btn-sm" onclick="exportBackup()">Download JSON Backup</button>
                 </div>
                 <div class="table-wrapper">
                     <table>
@@ -435,7 +417,7 @@
             </div>
         </section>
 
-        <!-- ADMIN: STUDENTS -->
+        <!-- STUDENTS -->
         <section id="students" class="section">
             <div class="card">
                 <div class="card-header"><h3>Add New Student</h3></div>
@@ -443,11 +425,11 @@
                     <div class="form-grid">
                         <div class="form-group">
                             <label>SR Number</label>
-                            <input class="form-control" id="stSr" placeholder="e.g. SR1045" required>
+                            <input class="form-control" id="stSr" placeholder="e.g. SR1003" required>
                         </div>
                         <div class="form-group">
-                            <label>Full Name</label>
-                            <input class="form-control" id="stName" placeholder="Student Name" required>
+                            <label>Student Name</label>
+                            <input class="form-control" id="stName" placeholder="Full Name" required>
                         </div>
                         <div class="form-group">
                             <label>Class & Section</label>
@@ -458,19 +440,19 @@
                             <input class="form-control" id="stPhone" placeholder="+91 9XXXXXXXXX" required>
                         </div>
                     </div>
-                    <button class="btn btn-primary" type="submit">Save Student Record</button>
+                    <button class="btn btn-primary" type="submit">Save Student</button>
                 </form>
             </div>
 
             <div class="card">
-                <div class="card-header"><h3>All Students</h3></div>
+                <div class="card-header"><h3>All Student Records</h3></div>
                 <div class="table-wrapper">
                     <table>
                         <thead>
                             <tr>
                                 <th>SR Number</th>
                                 <th>Name</th>
-                                <th>Class</th>
+                                <th>Class & Section</th>
                                 <th>Contact</th>
                                 <th>Action</th>
                             </tr>
@@ -481,19 +463,19 @@
             </div>
         </section>
 
-        <!-- ADMIN: MARKS -->
+        <!-- MARKS -->
         <section id="marks" class="section">
             <div class="card">
-                <div class="card-header"><h3>Upload Fortnight / Exam Marks</h3></div>
+                <div class="card-header"><h3>Upload / Publish Marks</h3></div>
                 <form onsubmit="addMark(event)">
                     <div class="form-grid">
                         <div class="form-group">
-                            <label>Student SR Number</label>
+                            <label>Select Student (SR)</label>
                             <select class="form-control" id="mkSr" required></select>
                         </div>
                         <div class="form-group">
                             <label>Exam / Test Name</label>
-                            <input class="form-control" id="mkExam" placeholder="e.g. Fortnight Test (8-10)" required>
+                            <input class="form-control" id="mkExam" placeholder="e.g. Fortnight Test 1" required>
                         </div>
                         <div class="form-group">
                             <label>Subject</label>
@@ -508,12 +490,12 @@
                             <input type="number" class="form-control" id="mkTotal" min="1" value="100" required>
                         </div>
                     </div>
-                    <button class="btn btn-primary" type="submit">Publish Marks Live</button>
+                    <button class="btn btn-primary" type="submit">Publish Marks</button>
                 </form>
             </div>
 
             <div class="card">
-                <div class="card-header"><h3>Published Marks Ledger</h3></div>
+                <div class="card-header"><h3>Marks Ledger</h3></div>
                 <div class="table-wrapper">
                     <table>
                         <thead>
@@ -532,19 +514,23 @@
             </div>
         </section>
 
-        <!-- ADMIN: TEACHERS -->
+        <!-- TEACHERS (ADD / UPDATE) -->
         <section id="teachers" class="section">
             <div class="card">
-                <div class="card-header"><h3>Add Teacher / Staff Contact</h3></div>
-                <form onsubmit="addTeacher(event)">
+                <div class="card-header">
+                    <h3 id="teacherFormTitle">Add Teacher / Staff Number</h3>
+                    <button class="btn btn-secondary btn-sm" id="cancelTeacherEdit" style="display:none;" onclick="resetTeacherForm()">Cancel Edit</button>
+                </div>
+                <form onsubmit="saveTeacher(event)">
+                    <input type="hidden" id="tcEditIndex" value="-1">
                     <div class="form-grid">
                         <div class="form-group">
-                            <label>Full Name</label>
-                            <input class="form-control" id="tcName" placeholder="e.g. Mr. Sharma" required>
+                            <label>Teacher Name</label>
+                            <input class="form-control" id="tcName" placeholder="e.g. Mrs. Verma" required>
                         </div>
                         <div class="form-group">
-                            <label>Role / Subject</label>
-                            <input class="form-control" id="tcRole" placeholder="e.g. Science / Class Teacher" required>
+                            <label>Subject / Role</label>
+                            <input class="form-control" id="tcRole" placeholder="e.g. Science Teacher" required>
                         </div>
                         <div class="form-group">
                             <label>Assigned Class</label>
@@ -555,21 +541,21 @@
                             <input class="form-control" id="tcPhone" placeholder="+91 9XXXXXXXXX" required>
                         </div>
                     </div>
-                    <button class="btn btn-primary" type="submit">Add to Directory</button>
+                    <button class="btn btn-primary" type="submit" id="tcSubmitBtn">Add Teacher</button>
                 </form>
             </div>
 
             <div class="card">
-                <div class="card-header"><h3>Staff Directory</h3></div>
+                <div class="card-header"><h3>Teachers & Staff Contacts</h3></div>
                 <div class="table-wrapper">
                     <table>
                         <thead>
                             <tr>
                                 <th>Name</th>
-                                <th>Role / Subject</th>
+                                <th>Subject / Role</th>
                                 <th>Class</th>
-                                <th>Phone</th>
-                                <th>Action</th>
+                                <th>Phone Number</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody id="teachersTableBody"></tbody>
@@ -578,69 +564,19 @@
             </div>
         </section>
 
-        <!-- ADMIN: BULK UPLOAD -->
-        <section id="files" class="section">
+        <!-- BULK UPLOAD & BACKUP -->
+        <section id="backup" class="section">
             <div class="card">
-                <div class="card-header"><h3>Bulk Import JSON Backup</h3></div>
+                <div class="card-header">
+                    <h3>Import JSON Data File</h3>
+                    <button class="btn btn-secondary btn-sm" onclick="exportBackup()">Export Current Data</button>
+                </div>
                 <div class="drop-zone" id="dropZone" onclick="document.getElementById('bulkFile').click()">
-                    <h3 style="margin-bottom:8px;">Drop JSON file here or click to browse</h3>
-                    <p style="color:var(--text-muted); font-size:0.88rem;">Supports exported AS Stward Morris School Portal backups.</p>
+                    <h3 style="margin-bottom:8px;">Drag & Drop JSON backup here, or click to browse</h3>
+                    <p style="color:var(--text-muted); font-size:0.88rem;">Upload your exported school portal JSON file to restore or update records.</p>
                     <input type="file" id="bulkFile" accept=".json" style="display:none;" onchange="handleFileImport(this.files[0])">
                 </div>
                 <div id="importMsg" style="margin-top:14px; font-weight:600; color:var(--success);"></div>
-            </div>
-        </section>
-
-        <!-- STUDENT: SR LOOKUP -->
-        <section id="lookup" class="section">
-            <div class="card">
-                <div class="card-header"><h3>Search Student Record by SR Number</h3></div>
-                <div style="display:flex; gap:12px; flex-wrap:wrap;">
-                    <input class="form-control" id="searchSr" placeholder="Enter SR Number (e.g. SR1001)" style="max-width:360px;">
-                    <button class="btn btn-primary" onclick="lookupStudent()">Search Record</button>
-                </div>
-            </div>
-
-            <div class="card" id="lookupResult" style="display:none;">
-                <div class="card-header">
-                    <h3>Student Profile & Live Scores</h3>
-                    <span class="badge badge-success">Verified Record</span>
-                </div>
-                <div class="profile-box" id="profileFields"></div>
-                <div class="table-wrapper" style="margin-top:16px;">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Exam / Test</th>
-                                <th>Subject</th>
-                                <th>Obtained</th>
-                                <th>Total</th>
-                                <th>Percentage</th>
-                            </tr>
-                        </thead>
-                        <tbody id="lookupMarksBody"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- STUDENT: PUBLIC DIRECTORY -->
-        <section id="directoryPublic" class="section">
-            <div class="card">
-                <div class="card-header"><h3>School Staff & Teacher Contacts</h3></div>
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>Role / Subject</th>
-                                <th>Assigned Class</th>
-                                <th>Contact Number</th>
-                            </tr>
-                        </thead>
-                        <tbody id="publicTeachersBody"></tbody>
-                    </table>
-                </div>
             </div>
         </section>
     </main>
@@ -658,9 +594,8 @@
                 { name: 'Mrs. Verma', role: 'Science Teacher', className: 'Class 7 - A Excellence', phone: '+91 99XXXXXXXX' }
             ],
             marks: [
-                { sr: 'SR1001', exam: 'Fortnight Test (8-10)', subject: 'Science', obtained: 19, total: 20 },
-                { sr: 'SR1001', exam: 'Fortnight Test (8-10)', subject: 'Mathematics', obtained: 20, total: 20 },
-                { sr: 'SR1002', exam: 'Half-Yearly Exam', subject: 'Science', obtained: 84, total: 100 }
+                { sr: 'SR1001', exam: 'Fortnight Test 1', subject: 'Science', obtained: 19, total: 20 },
+                { sr: 'SR1001', exam: 'Fortnight Test 1', subject: 'Mathematics', obtained: 20, total: 20 }
             ]
         };
 
@@ -669,20 +604,6 @@
         function saveDb() {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
             renderAll();
-        }
-
-        function setMode(mode) {
-            const isAdmin = mode === 'admin';
-            document.getElementById('btnAdminMode').classList.toggle('active', isAdmin);
-            document.getElementById('btnStudentMode').classList.toggle('active', !isAdmin);
-            document.getElementById('adminNav').style.display = isAdmin ? 'block' : 'none';
-            document.getElementById('studentNav').style.display = isAdmin ? 'none' : 'block';
-
-            if (isAdmin) {
-                showSection('dashboard', document.querySelector('#adminNav .nav-item'));
-            } else {
-                showSection('lookup', document.querySelector('#studentNav .nav-item'));
-            }
         }
 
         function showSection(id, el) {
@@ -695,12 +616,10 @@
                 dashboard: 'Admin Dashboard',
                 students: 'Student Records',
                 marks: 'Upload Marks',
-                teachers: 'Teacher Directory',
-                files: 'Bulk Upload',
-                lookup: 'SR Number Lookup',
-                directoryPublic: 'Teachers & Contacts'
+                teachers: 'Teachers Directory',
+                backup: 'Bulk Upload & Backup'
             };
-            document.getElementById('pageTitle').textContent = titles[id] || 'School Portal';
+            document.getElementById('pageTitle').textContent = titles[id] || 'Admin Portal';
         }
 
         function toggleTheme() {
@@ -713,14 +632,16 @@
         function addStudent(e) {
             e.preventDefault();
             const sr = document.getElementById('stSr').value.trim().toUpperCase();
-            const name = document.getElementById('stName').value.trim();
-            const className = document.getElementById('stClass').value.trim();
-            const phone = document.getElementById('stPhone').value.trim();
             if (db.students.some(s => s.sr === sr)) {
                 alert('SR Number already exists.');
                 return;
             }
-            db.students.push({ sr, name, className, phone });
+            db.students.push({
+                sr,
+                name: document.getElementById('stName').value.trim(),
+                className: document.getElementById('stClass').value.trim(),
+                phone: document.getElementById('stPhone').value.trim()
+            });
             e.target.reset();
             saveDb();
         }
@@ -733,12 +654,13 @@
 
         function addMark(e) {
             e.preventDefault();
-            const sr = document.getElementById('mkSr').value;
-            const exam = document.getElementById('mkExam').value.trim();
-            const subject = document.getElementById('mkSubject').value.trim();
-            const obtained = Number(document.getElementById('mkObtained').value);
-            const total = Number(document.getElementById('mkTotal').value);
-            db.marks.push({ sr, exam, subject, obtained, total });
+            db.marks.push({
+                sr: document.getElementById('mkSr').value,
+                exam: document.getElementById('mkExam').value.trim(),
+                subject: document.getElementById('mkSubject').value.trim(),
+                obtained: Number(document.getElementById('mkObtained').value),
+                total: Number(document.getElementById('mkTotal').value)
+            });
             e.target.reset();
             document.getElementById('mkTotal').value = 100;
             saveDb();
@@ -749,59 +671,58 @@
             saveDb();
         }
 
-        function addTeacher(e) {
+        function saveTeacher(e) {
             e.preventDefault();
-            db.teachers.push({
+            const editIndex = Number(document.getElementById('tcEditIndex').value);
+            const entry = {
                 name: document.getElementById('tcName').value.trim(),
                 role: document.getElementById('tcRole').value.trim(),
                 className: document.getElementById('tcClass').value.trim() || 'All Classes',
                 phone: document.getElementById('tcPhone').value.trim()
-            });
-            e.target.reset();
+            };
+            if (editIndex >= 0) {
+                db.teachers[editIndex] = entry;
+            } else {
+                db.teachers.push(entry);
+            }
+            resetTeacherForm();
             saveDb();
+        }
+
+        function editTeacher(index) {
+            const t = db.teachers[index];
+            document.getElementById('tcEditIndex').value = index;
+            document.getElementById('tcName').value = t.name;
+            document.getElementById('tcRole').value = t.role;
+            document.getElementById('tcClass').value = t.className;
+            document.getElementById('tcPhone').value = t.phone;
+            document.getElementById('teacherFormTitle').textContent = 'Update Teacher Contact';
+            document.getElementById('tcSubmitBtn').textContent = 'Update Teacher';
+            document.getElementById('cancelTeacherEdit').style.display = 'inline-flex';
+        }
+
+        function resetTeacherForm() {
+            document.getElementById('tcEditIndex').value = -1;
+            document.getElementById('tcName').value = '';
+            document.getElementById('tcRole').value = '';
+            document.getElementById('tcClass').value = '';
+            document.getElementById('tcPhone').value = '';
+            document.getElementById('teacherFormTitle').textContent = 'Add Teacher / Staff Number';
+            document.getElementById('tcSubmitBtn').textContent = 'Add Teacher';
+            document.getElementById('cancelTeacherEdit').style.display = 'none';
         }
 
         function deleteTeacher(index) {
             db.teachers.splice(index, 1);
+            resetTeacherForm();
             saveDb();
-        }
-
-        function lookupStudent() {
-            const sr = document.getElementById('searchSr').value.trim().toUpperCase();
-            const st = db.students.find(s => s.sr === sr);
-            const box = document.getElementById('lookupResult');
-            if (!st) {
-                box.style.display = 'none';
-                alert('Student record not found for SR Number: ' + sr);
-                return;
-            }
-            document.getElementById('profileFields').innerHTML = `
-                <div class="profile-field"><span>SR Number</span><strong>${st.sr}</strong></div>
-                <div class="profile-field"><span>Student Name</span><strong>${st.name}</strong></div>
-                <div class="profile-field"><span>Class & Section</span><strong>${st.className}</strong></div>
-                <div class="profile-field"><span>Guardian Contact</span><strong>${st.phone}</strong></div>
-            `;
-            const marks = db.marks.filter(m => m.sr === sr);
-            document.getElementById('lookupMarksBody').innerHTML = marks.length
-                ? marks.map(m => {
-                    const pct = Math.round((m.obtained / m.total) * 100);
-                    return `<tr>
-                        <td>${m.exam}</td>
-                        <td>${m.subject}</td>
-                        <td>${m.obtained}</td>
-                        <td>${m.total}</td>
-                        <td><span class="badge ${pct >= 75 ? 'badge-success' : 'badge-warning'}">${pct}%</span></td>
-                    </tr>`;
-                }).join('')
-                : '<tr><td colspan="5" style="color:var(--text-muted);">No marks published yet.</td></tr>';
-            box.style.display = 'block';
         }
 
         function exportBackup() {
             const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'as-stward-morris-backup.json';
+            a.download = 'as-stward-morris-admin-backup.json';
             a.click();
         }
 
@@ -872,16 +793,10 @@
                     <td>${t.role}</td>
                     <td>${t.className}</td>
                     <td>${t.phone}</td>
-                    <td><button class="btn btn-danger btn-sm" onclick="deleteTeacher(${i})">Delete</button></td>
-                </tr>
-            `).join('');
-
-            document.getElementById('publicTeachersBody').innerHTML = db.teachers.map(t => `
-                <tr>
-                    <td><strong>${t.name}</strong></td>
-                    <td>${t.role}</td>
-                    <td>${t.className}</td>
-                    <td>${t.phone}</td>
+                    <td style="display:flex; gap:6px;">
+                        <button class="btn btn-warning btn-sm" onclick="editTeacher(${i})">Edit</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteTeacher(${i})">Delete</button>
+                    </td>
                 </tr>
             `).join('');
         }
