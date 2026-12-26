@@ -259,7 +259,7 @@
         </ul>
         <div class="sidebar-footer">
             <span>Portal Engine</span>
-            <span style="color:var(--cyan); font-weight:700;">Ultra UI v4.0</span>
+            <span style="color:var(--cyan); font-weight:700;">Ultra UI v4.1</span>
         </div>
     </aside>
 
@@ -303,7 +303,6 @@
                 <div id="stExplorerArea"></div>
             </div>
 
-            <!-- Add Student Form (Only visible inside a chosen Class/Type/Section) -->
             <div id="stSectionWorkspace" style="display:none;">
                 <div class="card card-highlight">
                     <div class="card-header"><h3 id="addStHeading">Add New Student</h3></div>
@@ -378,7 +377,7 @@
                     <div class="form-grid">
                         <div class="form-group">
                             <label>Select Student (Roll Number)</label>
-                            <select class="form-control" id="mkRoll" required></select>
+                            <select class="form-control" id="mkStudentId" required></select>
                         </div>
                         <div class="form-group">
                             <label>Fortnight / Exam</label>
@@ -411,7 +410,7 @@
                 <div class="card-header"><h3>Marks & PDF Ledger</h3></div>
                 <div class="table-wrapper">
                     <table>
-                        <thead><tr><th>Roll No.</th><th>Exam</th><th>Subject</th><th>Score</th><th>Notebook PDF</th><th>Action</th></tr></thead>
+                        <thead><tr><th>Student & Roll No.</th><th>Exam</th><th>Subject</th><th>Score</th><th>Notebook PDF</th><th>Action</th></tr></thead>
                         <tbody id="marksTableBody"></tbody>
                     </table>
                 </div>
@@ -498,7 +497,7 @@
                 </div>
                 <form onsubmit="addDiscipline(event)">
                     <div class="form-grid">
-                        <div class="form-group"><label>Select Student (Roll Number)</label><select class="form-control" id="dcRoll" required></select></div>
+                        <div class="form-group"><label>Select Student (Roll Number)</label><select class="form-control" id="dcStudentId" required></select></div>
                         <div class="form-group"><label>Action Type</label><select class="form-control" id="dcType"><option value="deduct">Penalty / Misconduct (- Points)</option><option value="add">Good Behavior / Reward (+ Points)</option></select></div>
                         <div class="form-group"><label>Points</label><input type="number" class="form-control" id="dcPoints" min="1" max="50" value="5" required></div>
                     </div>
@@ -511,7 +510,7 @@
                 <div class="card-header"><h3>Discipline Logs</h3></div>
                 <div class="table-wrapper">
                     <table>
-                        <thead><tr><th>Roll No.</th><th>Points</th><th>Description</th><th>Video</th><th>Action</th></tr></thead>
+                        <thead><tr><th>Student & Roll No.</th><th>Points</th><th>Description</th><th>Video</th><th>Action</th></tr></thead>
                         <tbody id="disciplineTableBody"></tbody>
                     </table>
                 </div>
@@ -521,7 +520,7 @@
                 <div class="card-header"><h3>English Spoken Tracker (Hindi-Speaking Penalty)</h3><span class="badge badge-reg">Custom Total</span></div>
                 <form onsubmit="updateEnglishSpoken(event)">
                     <div class="form-grid">
-                        <div class="form-group"><label>Select Student (Roll Number)</label><select class="form-control" id="esRoll" required></select></div>
+                        <div class="form-group"><label>Select Student (Roll Number)</label><select class="form-control" id="esStudentId" required></select></div>
                         <div class="form-group"><label>Total English Spoken Marks</label><input type="number" class="form-control" id="esTotal" min="1" value="20" required></div>
                         <div class="form-group"><label>Deduct Marks (Speaking Hindi)</label><input type="number" class="form-control" id="esDeduct" min="0" value="1" required></div>
                         <div class="form-group"><label>Remark</label><input class="form-control" id="esNote" placeholder="e.g. Spoken Hindi in corridor" required></div>
@@ -530,7 +529,7 @@
                 </form>
                 <div class="table-wrapper" style="margin-top:16px;">
                     <table>
-                        <thead><tr><th>Roll No.</th><th>Student</th><th>Score / Total</th><th>Last Remark</th></tr></thead>
+                        <thead><tr><th>Roll No.</th><th>Student</th><th>Class & Section</th><th>Score / Total</th><th>Last Remark</th></tr></thead>
                         <tbody id="englishTableBody"></tbody>
                     </table>
                 </div>
@@ -601,28 +600,56 @@
         }
         animateParticles();
 
-        /* ========== CONSTANTS & STATE ========== */
+        /* ========== CONSTANTS & HELPERS ========== */
         const CLASSES = Array.from({ length: 12 }, (_, i) => `Class ${i + 1}`);
         const EXC_SECS = ['A', 'B', 'C', 'D'];
         const REG_SECS = ['A', 'B', 'C', 'D', 'E'];
         const STORAGE_KEY = 'as_stward_morris_ultra_v4';
         let tempStudentPhoto = '';
 
+        function makeId() {
+            if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID();
+            return 'stu_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+        }
+
         const defaultDb = {
             director: { name: 'School Director', phone: '+91 1482-XXXXXX' },
             students: [
-                { roll: '101', name: 'Dipesh Meena', className: 'Class 7', type: 'Excellence', sec: 'A', phone: '+91 98XXXXXXXX', photo: '', discipline: 100, esTotal: 20, esScore: 20, esNote: 'Excellent' },
-                { roll: '102', name: 'Rohan Sharma', className: 'Class 7', type: 'Regular', sec: 'B', phone: '+91 97XXXXXXXX', photo: '', discipline: 95, esTotal: 20, esScore: 18, esNote: 'Spoken Hindi once' }
+                { id: 'stu_demo_1', roll: '101', name: 'Dipesh Meena', className: 'Class 7', type: 'Excellence', sec: 'A', phone: '+91 98XXXXXXXX', photo: '', discipline: 100, esTotal: 20, esScore: 20, esNote: 'Excellent' },
+                { id: 'stu_demo_2', roll: '102', name: 'Rohan Sharma', className: 'Class 7', type: 'Regular', sec: 'B', phone: '+91 97XXXXXXXX', photo: '', discipline: 95, esTotal: 20, esScore: 18, esNote: 'Spoken Hindi once' }
             ],
             attendance: {},
             timetables: {},
-            marks: [ { roll: '101', exam: 'Fortnight 1', subject: 'Science', obtained: 20, total: 20, pdfName: '' } ],
+            marks: [ { studentId: 'stu_demo_1', roll: '101', exam: 'Fortnight 1', subject: 'Science', obtained: 20, total: 20, pdfName: '' } ],
             homework: [ { className: 'Class 7', type: 'Excellence', subject: 'Science', text: 'Answer Q1–Q3 in notebook.', fileName: '', dueDate: '2026-12-28' } ],
             disciplineLogs: [],
             teachers: [ { name: 'Mrs. Verma', role: 'Science Teacher', className: 'Class 7 - A', phone: '+91 99XXXXXXXX' } ]
         };
 
         let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultDb;
+
+        // Migrate any older records without internal IDs
+        let migrated = false;
+        db.students.forEach(s => { if (!s.id) { s.id = makeId(); migrated = true; } });
+        (db.marks || []).forEach(m => {
+            if (!m.studentId) {
+                const match = db.students.find(s => s.roll === m.roll);
+                m.studentId = match ? match.id : '';
+                migrated = true;
+            }
+        });
+        (db.disciplineLogs || []).forEach(d => {
+            if (!d.studentId) {
+                const match = db.students.find(s => s.roll === d.roll);
+                d.studentId = match ? match.id : '';
+                migrated = true;
+            }
+        });
+        if (migrated) localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+
+        function findStudentById(id) {
+            return db.students.find(s => s.id === id);
+        }
 
         // Drilldown Navigation States
         let stNav = { className: null, type: null, sec: null };
@@ -716,7 +743,7 @@
                             <td><strong>${s.roll}</strong></td>
                             <td>${s.phone}</td>
                             <td><span class="badge ${s.discipline >= 85 ? 'badge-ok' : 'badge-bad'}">${s.discipline}/100</span></td>
-                            <td><button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.roll}')">Delete</button></td>
+                            <td><button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')">Delete</button></td>
                         </tr>`).join('') : `<tr><td colspan="5" style="color:var(--text-muted); text-align:center;">No students in this section yet.</td></tr>`;
                 }
             });
@@ -728,23 +755,35 @@
             r.onload = e => { tempStudentPhoto = e.target.result; const img = document.getElementById('stPhotoPreview'); img.src = tempStudentPhoto; img.style.display = 'block'; };
             r.readAsDataURL(file);
         }
+
+        // Duplicate roll numbers are now allowed cleanly via unique internal ID
         function addStudent(e) {
             e.preventDefault();
             const roll = document.getElementById('stRoll').value.trim();
-            if (db.students.some(s => s.roll === roll)) { alert('Student Roll Number already exists!'); return; }
             db.students.push({
-                roll, name: document.getElementById('stName').value.trim(),
-                className: stNav.className, type: stNav.type, sec: stNav.sec,
+                id: makeId(),
+                roll,
+                name: document.getElementById('stName').value.trim(),
+                className: stNav.className,
+                type: stNav.type,
+                sec: stNav.sec,
                 phone: document.getElementById('stPhone').value.trim(),
-                photo: tempStudentPhoto, discipline: 100, esTotal: 20, esScore: 20, esNote: 'No penalty'
+                photo: tempStudentPhoto,
+                discipline: 100,
+                esTotal: 20,
+                esScore: 20,
+                esNote: 'No penalty'
             });
-            tempStudentPhoto = ''; document.getElementById('stPhotoPreview').style.display = 'none'; e.target.reset();
+            tempStudentPhoto = '';
+            document.getElementById('stPhotoPreview').style.display = 'none';
+            e.target.reset();
             saveDb('Student Added Successfully!');
         }
-        function deleteStudent(roll) {
-            db.students = db.students.filter(s => s.roll !== roll);
-            db.marks = db.marks.filter(m => m.roll !== roll);
-            db.disciplineLogs = db.disciplineLogs.filter(d => d.roll !== roll);
+
+        function deleteStudent(id) {
+            db.students = db.students.filter(s => s.id !== id);
+            db.marks = db.marks.filter(m => m.studentId !== id);
+            db.disciplineLogs = db.disciplineLogs.filter(d => d.studentId !== id);
             saveDb('Student Deleted');
         }
 
@@ -770,7 +809,7 @@
             document.getElementById('atHeading').textContent = `Attendance — ${atNav.className} (${atNav.type} - Section ${atNav.sec})`;
             const list = db.students.filter(s => s.className === atNav.className && s.type === atNav.type && s.sec === atNav.sec);
             document.getElementById('attendanceTableBody').innerHTML = list.length ? list.map(s => {
-                const key = `${d}_${s.className}_${s.type}_${s.sec}_${s.roll}`;
+                const key = `${d}_${s.id}`;
                 const status = db.attendance[key] || 'Not Marked';
                 const badge = status === 'Present' ? 'badge-ok' : status === 'Absent' ? 'badge-bad' : 'badge-warn';
                 return `<tr>
@@ -821,9 +860,13 @@
         /* ========== MARKS, HOMEWORK, DISCIPLINE, TEACHERS ========== */
         function addMark(e) {
             e.preventDefault();
+            const studentId = document.getElementById('mkStudentId').value;
+            const st = findStudentById(studentId);
             const pdf = document.getElementById('mkPdf').files[0];
             db.marks.push({
-                roll: document.getElementById('mkRoll').value, exam: document.getElementById('mkExam').value,
+                studentId,
+                roll: st ? st.roll : '',
+                exam: document.getElementById('mkExam').value,
                 subject: document.getElementById('mkSubject').value.trim(),
                 obtained: Number(document.getElementById('mkObtained').value),
                 total: Number(document.getElementById('mkTotal').value),
@@ -847,21 +890,25 @@
 
         function addDiscipline(e) {
             e.preventDefault();
-            const roll = document.getElementById('dcRoll').value, type = document.getElementById('dcType').value;
-            const pts = Number(document.getElementById('dcPoints').value), desc = document.getElementById('dcDesc').value.trim();
+            const studentId = document.getElementById('dcStudentId').value;
+            const type = document.getElementById('dcType').value;
+            const pts = Number(document.getElementById('dcPoints').value);
+            const desc = document.getElementById('dcDesc').value.trim();
             const vid = document.getElementById('dcVideo').files[0];
-            const st = db.students.find(s => s.roll === roll);
+            const st = findStudentById(studentId);
             if (st) st.discipline = type === 'deduct' ? Math.max(0, st.discipline - pts) : Math.min(100, st.discipline + pts);
-            db.disciplineLogs.unshift({ roll, type, pts, desc, videoName: vid ? vid.name : '' });
+            db.disciplineLogs.unshift({ studentId, roll: st ? st.roll : '', type, pts, desc, videoName: vid ? vid.name : '' });
             e.target.reset(); document.getElementById('dcPoints').value = 5; saveDb('Discipline Entry Logged!');
         }
         function deleteDiscipline(i) { db.disciplineLogs.splice(i, 1); saveDb('Log Removed'); }
 
         function updateEnglishSpoken(e) {
             e.preventDefault();
-            const roll = document.getElementById('esRoll').value, total = Number(document.getElementById('esTotal').value);
-            const deduct = Number(document.getElementById('esDeduct').value), note = document.getElementById('esNote').value.trim();
-            const st = db.students.find(s => s.roll === roll);
+            const studentId = document.getElementById('esStudentId').value;
+            const total = Number(document.getElementById('esTotal').value);
+            const deduct = Number(document.getElementById('esDeduct').value);
+            const note = document.getElementById('esNote').value.trim();
+            const st = findStudentById(studentId);
             if (st) {
                 if (st.esTotal !== total) { st.esTotal = total; st.esScore = Math.min(st.esScore, total); }
                 st.esScore = Math.max(0, st.esScore - deduct); st.esNote = note;
@@ -905,6 +952,12 @@
             return `<div class="avatar-mini">${s.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}</div>`;
         }
 
+        function formatStudentLabel(studentId, fallbackRoll) {
+            const st = findStudentById(studentId);
+            if (st) return `<strong>${st.name}</strong><br><span style="font-size:0.76rem; color:var(--text-muted);">Roll ${st.roll} • ${st.className} ${st.type} ${st.sec}</span>`;
+            return `<strong>Roll ${fallbackRoll || '—'}</strong>`;
+        }
+
         function renderAll() {
             document.getElementById('statStudents').textContent = db.students.length;
             document.getElementById('statMarks').textContent = db.marks.length;
@@ -914,10 +967,10 @@
             document.getElementById('dirPhone').value = db.director.phone;
 
             document.getElementById('hwClass').innerHTML = CLASSES.map(c => `<option>${c}</option>`).join('');
-            const rollOpts = db.students.map(s => `<option value="${s.roll}">Roll ${s.roll} — ${s.name} (${s.className} ${s.sec})</option>`).join('');
-            document.getElementById('mkRoll').innerHTML = rollOpts;
-            document.getElementById('dcRoll').innerHTML = rollOpts;
-            document.getElementById('esRoll').innerHTML = rollOpts;
+            const stuOpts = db.students.map(s => `<option value="${s.id}">Roll ${s.roll} — ${s.name} (${s.className} ${s.type} ${s.sec})</option>`).join('');
+            document.getElementById('mkStudentId').innerHTML = stuOpts;
+            document.getElementById('dcStudentId').innerHTML = stuOpts;
+            document.getElementById('esStudentId').innerHTML = stuOpts;
 
             document.getElementById('dashboardTableBody').innerHTML = db.students.map(s => `
                 <tr>
@@ -931,7 +984,7 @@
             document.getElementById('marksTableBody').innerHTML = db.marks.map((m, i) => {
                 const pct = Math.round((m.obtained / m.total) * 100);
                 return `<tr>
-                    <td><strong>${m.roll}</strong></td><td>${m.exam}</td><td>${m.subject}</td>
+                    <td>${formatStudentLabel(m.studentId, m.roll)}</td><td>${m.exam}</td><td>${m.subject}</td>
                     <td>${m.obtained}/${m.total} <span class="badge ${pct >= 75 ? 'badge-ok' : 'badge-warn'}">${pct}%</span></td>
                     <td>${m.pdfName ? `<span class="badge badge-reg">${m.pdfName}</span>` : '<span style="color:var(--text-muted);">None</span>'}</td>
                     <td><button class="btn btn-danger btn-sm" onclick="deleteMark(${i})">Delete</button></td>
@@ -950,7 +1003,7 @@
 
             document.getElementById('disciplineTableBody').innerHTML = db.disciplineLogs.map((d, i) => `
                 <tr>
-                    <td><strong>${d.roll}</strong></td>
+                    <td>${formatStudentLabel(d.studentId, d.roll)}</td>
                     <td><span class="badge ${d.type === 'deduct' ? 'badge-bad' : 'badge-ok'}">${d.type === 'deduct' ? '-' : '+'}${d.pts} Pts</span></td>
                     <td>${d.desc}</td>
                     <td>${d.videoName ? `<span class="badge badge-exc">${d.videoName}</span>` : '<span style="color:var(--text-muted);">No Video</span>'}</td>
@@ -960,6 +1013,7 @@
             document.getElementById('englishTableBody').innerHTML = db.students.map(s => `
                 <tr>
                     <td><strong>${s.roll}</strong></td><td>${s.name}</td>
+                    <td>${s.className} - ${s.sec} <span class="badge ${s.type === 'Excellence' ? 'badge-exc' : 'badge-reg'}">${s.type}</span></td>
                     <td><span class="badge ${s.esScore >= s.esTotal * 0.8 ? 'badge-ok' : 'badge-warn'}">${s.esScore}/${s.esTotal}</span></td>
                     <td>${s.esNote}</td>
                 </tr>`).join('');
