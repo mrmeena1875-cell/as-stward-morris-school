@@ -259,7 +259,7 @@
         </ul>
         <div class="sidebar-footer">
             <span>Portal Engine</span>
-            <span style="color:var(--cyan); font-weight:700;">Ultra UI v4.1</span>
+            <span style="color:var(--cyan); font-weight:700;">Ultra UI v4.2</span>
         </div>
     </aside>
 
@@ -292,7 +292,7 @@
             </div>
         </section>
 
-        <!-- 2. STUDENT RECORDS (Class 1-12 -> Excellence/Regular -> Section A-D / A-E) -->
+        <!-- 2. STUDENT RECORDS -->
         <section id="students" class="section">
             <div class="card card-highlight">
                 <div class="card-header">
@@ -344,7 +344,7 @@
             </div>
         </section>
 
-        <!-- 3. ATTENDANCE (Class 1-12 -> Excellence/Regular -> Section) -->
+        <!-- 3. ATTENDANCE -->
         <section id="attendance" class="section">
             <div class="card card-highlight">
                 <div class="card-header">
@@ -380,11 +380,16 @@
                             <select class="form-control" id="mkStudentId" required></select>
                         </div>
                         <div class="form-group">
-                            <label>Fortnight / Exam</label>
-                            <select class="form-control" id="mkExam">
-                                <option>Fortnight 1</option><option>Fortnight 2</option><option>Fortnight 3</option>
-                                <option>Half Yearly</option><option>Annual Exam</option>
-                            </select>
+                            <label>Fortnight / Exam (Custom Name)</label>
+                            <input type="text" class="form-control" id="mkExam" list="examSuggestions" placeholder="e.g. Fortnight 1, Unit Test..." required>
+                            <datalist id="examSuggestions">
+                                <option value="Fortnight 1"></option>
+                                <option value="Fortnight 2"></option>
+                                <option value="Fortnight 3"></option>
+                                <option value="Fortnight 4"></option>
+                                <option value="Half Yearly"></option>
+                                <option value="Annual Exam"></option>
+                            </datalist>
                         </div>
                         <div class="form-group">
                             <label>Subject</label>
@@ -417,7 +422,7 @@
             </div>
         </section>
 
-        <!-- 5. HOMEWORK (With Photo / PDF Upload) -->
+        <!-- 5. HOMEWORK -->
         <section id="homework" class="section">
             <div class="card card-highlight">
                 <div class="card-header"><h3>Post Daily Notebook Homework</h3></div>
@@ -466,7 +471,7 @@
             </div>
         </section>
 
-        <!-- 6. TIMETABLE PDF (Class 1-12 -> Excellence/Regular -> Section) -->
+        <!-- 6. TIMETABLE PDF -->
         <section id="timetable" class="section">
             <div class="card card-highlight">
                 <div class="card-header">
@@ -756,7 +761,6 @@
             r.readAsDataURL(file);
         }
 
-        // Duplicate roll numbers are now allowed cleanly via unique internal ID
         function addStudent(e) {
             e.preventDefault();
             const roll = document.getElementById('stRoll').value.trim();
@@ -866,7 +870,7 @@
             db.marks.push({
                 studentId,
                 roll: st ? st.roll : '',
-                exam: document.getElementById('mkExam').value,
+                exam: document.getElementById('mkExam').value.trim(),
                 subject: document.getElementById('mkSubject').value.trim(),
                 obtained: Number(document.getElementById('mkObtained').value),
                 total: Number(document.getElementById('mkTotal').value),
