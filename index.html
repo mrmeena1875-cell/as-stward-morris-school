@@ -76,7 +76,8 @@
             background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(139, 92, 246, 0.18));
             color: #fff; border-color: rgba(56, 189, 248, 0.45); box-shadow: 0 0 20px rgba(59, 130, 246, 0.22);
         }
-        .sidebar-footer { border-top: 1px solid var(--border-subtle); padding-top: 14px; display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); }
+        .sidebar-footer { border-top: 1px solid var(--border-subtle); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 0.74rem; color: var(--text-muted); }
+        .sidebar-footer-row { display: flex; justify-content: space-between; align-items: center; }
 
         /* Main */
         .main-content { margin-left: 280px; flex: 1; padding: 30px 36px; width: calc(100% - 280px); }
@@ -197,7 +198,7 @@
         /* Buttons */
         .btn {
             padding: 10px 18px; border-radius: 10px; border: none; font-weight: 700; font-size: 0.86rem;
-            cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: var(--transition);
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: var(--transition);
         }
         .btn-primary { background: linear-gradient(135deg, var(--primary), var(--purple)); color: #fff; }
         .btn-cyan { background: linear-gradient(135deg, var(--cyan), var(--primary)); color: #fff; }
@@ -206,6 +207,7 @@
         .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
         .btn-ghost { background: rgba(148, 163, 184, 0.16); color: #fff; border: 1px solid var(--border-subtle); }
         .btn-sm { padding: 6px 11px; font-size: 0.76rem; border-radius: 8px; }
+        .btn-full { width: 100%; }
 
         /* Tables */
         .table-wrapper { overflow-x: auto; }
@@ -305,8 +307,11 @@
             </li>
         </ul>
         <div class="sidebar-footer">
-            <span>Portal Engine</span>
-            <span style="color:var(--cyan); font-weight:700;">Cloud v5.0</span>
+            <button class="btn btn-cyan btn-sm btn-full" onclick="forcePushCloud()">Push to Cloud</button>
+            <div class="sidebar-footer-row">
+                <span>Portal Engine</span>
+                <span style="color:var(--cyan); font-weight:700;">Cloud v5.1</span>
+            </div>
         </div>
     </aside>
 
@@ -369,7 +374,7 @@
                             </div>
                         </div>
                         <div class="form-group" style="max-width:420px;">
-                            <label>Student Photo (Optional — small image recommended)</label>
+                            <label>Student Photo (Optional — keep under 120KB)</label>
                             <div class="upload-box">
                                 <img id="stPhotoPreview" class="photo-preview" style="display:none;" alt="Preview">
                                 <input type="file" id="stPhoto" accept="image/*" onchange="previewStudentPhoto(this)">
@@ -710,7 +715,16 @@
             teachers: [ { name: 'Mrs. Verma', role: 'Science Teacher', className: 'Class 7 - A', phone: '+91 99XXXXXXXX' } ]
         };
 
-        let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultDb;
+        let db = loadLocalDb();
+
+        function loadLocalDb() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(defaultDb));
+            } catch (e) {
+                return JSON.parse(JSON.stringify(defaultDb));
+            }
+        }
 
         function migrateDb(targetDb) {
             if (!targetDb.students) targetDb.students = [];
@@ -741,7 +755,9 @@
             return changed;
         }
 
-        if (migrateDb(db)) localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        if (migrateDb(db)) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+        }
 
         // Firebase bridge callbacks
         window.getLocalDb = () => db;
@@ -756,9 +772,17 @@
         window.applyCloudData = (cloudData) => {
             db = cloudData;
             migrateDb(db);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
             renderAll();
         };
+
+        function forcePushCloud() {
+            if (window.saveToCloud) {
+                window.saveToCloud(db, true);
+            } else {
+                notify('Cloud module load ho raha hai, 2 second baad try karein.');
+            }
+        }
 
         function findStudentById(id) { return db.students.find(s => s.id === id); }
 
@@ -768,11 +792,11 @@
 
         function notify(msg) {
             const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
-            setTimeout(() => t.classList.remove('show'), 2500);
+            setTimeout(() => t.classList.remove('show'), 2600);
         }
         function saveDb(msg) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-            if (window.saveToCloud) window.saveToCloud(db);
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+            if (window.saveToCloud) window.saveToCloud(db, false);
             renderAll();
             if (msg) notify(msg);
         }
@@ -1112,7 +1136,7 @@
 
         function avatarHtml(s) {
             if (s.photo) return `<img src="${s.photo}" class="avatar-mini" alt="${s.name}">`;
-            return `<div class="avatar-mini">${s.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}</div>`;
+            return `<div class="avatar-mini">${String(s.name || 'S').split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}</div>`;
         }
 
         function formatStudentLabel(studentId, fallbackRoll) {
@@ -1148,7 +1172,7 @@
                 </tr>`).join('');
 
             document.getElementById('marksTableBody').innerHTML = db.marks.map((m, i) => {
-                const pct = Math.round((m.obtained / m.total) * 100);
+                const pct = m.total ? Math.round((m.obtained / m.total) * 100) : 0;
                 return `<tr>
                     <td>${formatStudentLabel(m.studentId, m.roll)}</td><td>${m.exam}</td><td>${m.subject}</td>
                     <td>${m.obtained}/${m.total} <span class="badge ${pct >= 75 ? 'badge-ok' : 'badge-warn'}">${pct}%</span></td>
@@ -1199,10 +1223,9 @@
         renderAll();
     </script>
 
-    <!-- FIREBASE CLOUD SYNC MODULE -->
+    <!-- FIREBASE CLOUD SYNC MODULE (FIXED: NO ANALYTICS BLOCKER + SAFE JSON + EXACT ERRORS) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-        import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -1216,17 +1239,20 @@
         };
 
         const app = initializeApp(firebaseConfig);
-        getAnalytics(app);
         const fsDb = getFirestore(app);
         const portalRef = doc(fsDb, "school", "portal_v4");
 
-        window.saveToCloud = async (data) => {
+        window.saveToCloud = async (data, showToast = false) => {
             try {
-                await setDoc(portalRef, data);
+                const cleanData = JSON.parse(JSON.stringify(data));
+                await setDoc(portalRef, cleanData);
                 if (window.setSyncStatus) window.setSyncStatus("Cloud Synced", "online");
+                if (showToast && typeof notify === "function") notify("Data Cloud par Push ho gaya!");
             } catch (err) {
                 console.error("Firebase save error:", err);
-                if (window.setSyncStatus) window.setSyncStatus("Cloud Error (Local Saved)", "offline");
+                const code = err.code || "save-error";
+                if (window.setSyncStatus) window.setSyncStatus("Error: " + code, "offline");
+                if (typeof notify === "function") notify("Cloud Error: " + code);
             }
         };
 
@@ -1235,11 +1261,12 @@
                 window.applyCloudData(snap.data());
                 if (window.setSyncStatus) window.setSyncStatus("Live Cloud Sync", "online");
             } else {
-                if (window.getLocalDb) window.saveToCloud(window.getLocalDb());
+                if (window.getLocalDb) window.saveToCloud(window.getLocalDb(), false);
             }
         }, (err) => {
             console.error("Firebase sync error:", err);
-            if (window.setSyncStatus) window.setSyncStatus("Offline (Local)", "offline");
+            const code = err.code || "sync-error";
+            if (window.setSyncStatus) window.setSyncStatus("Error: " + code, "offline");
         });
     </script>
 </body>
